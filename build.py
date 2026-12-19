@@ -419,9 +419,9 @@ LANGUAGES = [
 ]
 
 SKILLS = [
-    ("AI Security", ["OWASP Top 10 for LLM & Agentic Applications", "OWASP GenAI Red Teaming Guide", "MITRE ATLAS", "NIST AI RMF, ISO/IEC 42001", "EU AI Act"]),
+    ("AI Security", ["OWASP Top 10 for LLM Applications 2026", "OWASP Top 10 for Agentic Applications 2026", "OWASP GenAI Red Teaming Guide", "OWASP GenAI Red Teaming Manual", "OWASP MCP Top 10", "OWASP Agentic AI Threats and Mitigations", "MITRE ATLAS", "NIST AI RMF, ISO/IEC 42001", "EU AI Act"]),
     ("LLM Engineering", ["promptfoo, PyRIT", "LangGraph, MCP", "Hybrid RAG (BM25, Qdrant, reranking)", "Claude Code, Codex"]),
-    ("Cyber Risk & Governance", ["ISO/IEC 27001, 27002, 27005", "ISO/SAE 21434, UNECE R155/R156", "STRIDE, attack trees, TARA", "NIST CSF, GDPR, NIS2, DORA"]),
+    ("Cyber Risk & Governance", ["ISO/IEC 27001, 27002, 27005", "ISO/SAE 21434, UNECE R155/R156", "STRIDE, attack trees, TARA", "OWASP Threat Modeling Cheat Sheet", "NIST CSF, GDPR, NIS2, DORA"]),
     ("Programming & Tools", ["Python, C, Bash", "Linux, Git (GitHub)", "Wireshark, Nmap, OpenSSL"]),
 ]
 
