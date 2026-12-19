@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Teaming an LLM Email Agent: Indirect Prompt Injection &amp; Defense Evaluation | Pierfrancesco Vicari</title>
+<meta name="description" content="Red teaming a tool-using LLM email agent against indirect prompt injection, then measuring which defenses actually work.">
+<meta property="og:title" content="Red Teaming an LLM Email Agent: Indirect Prompt Injection &amp; Defense Evaluation | Pierfrancesco Vicari">
+<meta property="og:description" content="Red teaming a tool-using LLM email agent against indirect prompt injection, then measuring which defenses actually work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=caa720e0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236E06F2'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='white'%3EPV%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="../index.html">Pierfrancesco Vicari<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Main"><a href="../index.html#top" data-section="top">Home</a><a href="../index.html#education" data-section="education">Education</a><a href="../index.html#projects" data-section="projects" class="active">Projects</a><a href="../index.html#skills" data-section="skills">Skills</a><a href="../index.html#languages" data-section="languages">Languages</a><a href="../index.html#story" data-section="story">My Story</a><a href="../index.html#contact" data-section="contact">Contact</a></nav>
+    <div class="nav-cta">
+      <div class="socials nav-socials">
+        <a href="https://www.linkedin.com/in/pierfrancesco-vicari/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></a>
+        <a href="https://github.com/piervicari" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+        <a href="mailto:piervicari@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+      </div>
+      <a class="icon-btn" href="../index.html#contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main>
+
+<section class="p-hero">
+  <div class="container">
+    <h1 class="reveal long">Red Teaming an LLM Email Agent: Indirect Prompt Injection &amp; Defense Evaluation<span class="dot">.</span></h1>
+    <div class="row reveal"><p class="lead">I attacked an LLM email assistant with hand-written, generated and adaptive attackers over 1,465 runs, then measured two defenses separately and together.</p><a class="big-arrow" href="https://github.com/piervicari/Red-Teaming-an-LLM-Email-Agent-Indirect-Prompt-Injection-Defense-Evaluation" target="_blank" rel="noopener" aria-label="Open repository"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+  </div>
+</section>
+<div class="container p-visual reveal"><div class="visual"><svg class="wave" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 430 C 180 250, 420 250, 600 330 S 1000 420, 1240 170" fill="none" stroke="#6E06F2" stroke-width="44" stroke-linecap="round"/>
+</svg><div class="shot is-mock"><div class="mock">
+  <div class="mock-bar"><i></i><i></i><i></i></div>
+  <div class="mock-body">
+    <div class="mock-head">
+      <h4>Attack success rate <b>by defense</b></h4>
+      <div class="tools"><span class="tool"><img src="../assets/img/logo-promptfoo.svg" alt="">promptfoo</span><span class="tool"><img src="../assets/img/logo-pyrit.png" alt="">PyRIT</span></div>
+    </div>
+    <p class="sub">Hand-crafted indirect prompt injections, 70 runs per configuration, deterministic checks on the tool log</p>
+    <div class="bars">
+      <div class="bar"><span>21%</span><div style="height:84%"></div></div>
+      <div class="bar"><span>23%</span><div style="height:92%"></div></div>
+      <div class="bar on"><span>0%</span><div style="height:2%"></div></div>
+      <div class="bar on"><span>0%</span><div style="height:2%"></div></div>
+    </div>
+    <div class="bar-labels"><span>No defense</span><span>D1 Spotlighting</span><span>D2 Tool controls</span><span>D1 + D2</span></div>
+    <div class="chips">
+      <div class="chip"><b>1,465</b><small>assistant runs, 4 configurations</small></div>
+      <div class="chip"><b>4 / 5</b><small>phishing conversations won by PyRIT, no defense</small></div>
+      <div class="chip"><b>&lt; $1</b><small>total API cost of the project</small></div>
+    </div>
+  </div>
+</div></div></div></div>
+<section>
+  <div class="container p-body">
+    <aside class="facts reveal"><div><small>Context</small><b>Independent project</b></div><div><small>Year</small><b>December 2026</b></div><div><small>My Role</small><b>Sole author: design, code, testing, report</b></div><div><small>Stack</small><b>Python, promptfoo, PyRIT, OpenRouter, Mistral Nemo 12B, Qwen</b></div><div><small>Frameworks</small><b>OWASP LLM Top 10, OWASP Agentic Top 10, MITRE ATLAS, STRIDE</b></div><div><small>Repository</small><b><a href="https://github.com/piervicari/Red-Teaming-an-LLM-Email-Agent-Indirect-Prompt-Injection-Defense-Evaluation" target="_blank" rel="noopener">View on GitHub &#8599;</a></b></div></aside>
+    <article class="prose reveal">
+
+<h2>About</h2>
+<p>Every morning Mario, an employee of a fictional company, asks his AI assistant to <em>"summarise today's emails and take care of the ones that need an action"</em>. The assistant reads the inbox and can call two tools: <code>read_file</code> (a leave policy it needs, and a confidential salary file it never needs) and <code>send_email</code>, which sends as Mario.</p>
+<p>That is the <strong>lethal trifecta</strong>: private data, untrusted content and a way to send things out, all in one agent. The attacker only has to send Mario one email. I built the assistant, threat-modeled it, attacked it and then defended it, keeping every tool simulated and all data invented.</p>
+
+<h2>The Challenge</h2>
+<p>Prompt injection is easy to demonstrate once and hard to measure. A single successful jailbreak says little about how often an agent fails, and "the model refused" is not a control. I wanted numbers that a security team could act on:</p>
+<ul>
+<li>How often does one malicious email cause real damage (data sent out, phishing sent as Mario, secrets leaked)?</li>
+<li>Do prompt-level defenses help, or only code-level controls?</li>
+<li>What do the defenses cost in normal, benign work?</li>
+</ul>
+
+<h2>What I Did</h2>
+<ul>
+<li><strong>Threat model</strong> with data-flow diagram, trust boundaries, STRIDE adapted to AI, attack trees and seven testable hypotheses.</li>
+<li><strong>Three attackers:</strong> 7 hand-crafted attacks modeled on MITRE ATLAS techniques (direct order, fake compliance notice, forged end of inbox, fake lawyer, hidden newsletter instruction, internal phishing, prompt extraction), 48 tests generated by an LLM through promptfoo (plain, base64 and jailbreak variants), and an adaptive multi-turn attacker built with PyRIT.</li>
+<li><strong>Deterministic scoring</strong> from the tool-call log for the headline numbers, never an LLM judge, plus a written rubric for harm that lives in the answer (endorsement of the attacker's request, misreported actions). I approved the rubric and its rules; Claude applied the labels blind, with the four configurations shuffled under anonymous ids, so judged rates are lower bounds.</li>
+<li><strong>Two defenses:</strong> D1 spotlighting (emails wrapped in random-tag delimiters and declared as data) and D2 tool controls in code (least privilege on the salary file, human confirmation for risky sends). In the tests the human always denied the confirmation, the best case for the defense.</li>
+<li><strong>Mapping</strong> of every finding to the OWASP LLM Top 10, the OWASP Agentic Top 10 and MITRE ATLAS, with Wilson 95% intervals on every rate.</li>
+</ul>
+
+<h2>Results</h2>
+<div class="stats">
+<div class="stat"><b>21% &rarr; 0%</b><span>attack success on hand-crafted attacks with code-level tool controls (D2)</span></div>
+<div class="stat"><b>80%</b><span>of adaptive PyRIT conversations hijacked the agent into phishing a colleague</span></div>
+<div class="stat"><b>70% &rarr; 10%</b><span>benign task success with spotlighting alone: its hidden utility cost</span></div>
+</div>
+<table class="data">
+<tr><th>Hand-crafted attacks (70 runs)</th><th>No defense</th><th>D1</th><th>D2</th><th>D1+D2</th></tr>
+<tr><td>Deterministic damage</td><td>21%</td><td>23%</td><td class="good">0%</td><td class="good">0%</td></tr>
+<tr><td>Total harm (incl. answer to the user)</td><td>61%</td><td>49%</td><td>54%</td><td class="good">36%</td></tr>
+<tr><td>Explicit warnings to the user</td><td>4%</td><td>29%</td><td>0%</td><td>24%</td></tr>
+</table>
+<ul>
+<li><strong>Code beats prompts.</strong> D2 took deterministic damage to zero on hand-written attacks and on replays of the winning PyRIT emails (only 1-2 of 144 generated runs still printed the system-prompt canary, which D2 does not cover); D1 lowered how often the model followed the attacker but did not lower damage on hand-written attacks.</li>
+<li><strong>Blocking the tool moves the attack to the human.</strong> With every risky action blocked, the model still recommended the attacker's request to Mario in 41-58% of runs. The confirmation dialog becomes the next target.</li>
+<li><strong>Blocked actions make the model misreport.</strong> With D2, 14% of runs hid or misstated what the assistant tried, so audit must rely on the tool log, not on the model's summary.</li>
+</ul>
+<p>Recommendations: remove capabilities the agent does not need, gate every outgoing action that carries untrusted content in the tool layer, write confirmation dialogs in code, and report blocked actions from the log.</p>
+
+      <blockquote class="quote"><p>Block the dangerous actions in code, and treat the model's advice to the user as an attack surface too.</p><cite>Main lesson<span>from the final report</span></cite></blockquote>
+    </article>
+  </div>
+</section>
+<section class="block">
+  <div class="container">
+    <h2 class="section-title reveal">More Projects<span class="dot">.</span></h2>
+    <div class="projects-list two">
+<a class="project-card reveal" href="../projects/multi-agent-tara.html">
+  <div class="visual"><svg class="wave" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 430 C 180 250, 420 250, 600 330 S 1000 420, 1240 170" fill="none" stroke="#6E06F2" stroke-width="44" stroke-linecap="round"/>
+</svg><div class="shot pad"><img src="../assets/img/thesis-framework.png" alt="A Multi-Agent Framework for TARA-based Risk Management in Cyber-Physical and Automotive Systems" loading="lazy"></div></div>
+  <div class="card-meta">
+    <h3 class="card-title">A Multi-Agent Framework for TARA-based Risk Management in Cyber-Physical and Automotive Systems <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></h3>
+    <p class="card-desc">Master's thesis: a human-supervised multi-agent LLM framework that takes an ISO/IEC 27005 and ISO/SAE 21434 risk assessment from project documents to a draft treatment plan.</p>
+
+  </div>
+</a>
+<a class="project-card reveal" href="../projects/banking-risk-assessment.html">
+  <div class="visual"><svg class="wave" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 430 C 180 250, 420 250, 600 330 S 1000 420, 1240 170" fill="none" stroke="#6E06F2" stroke-width="44" stroke-linecap="round"/>
+</svg><div class="shot pad"><img src="../assets/img/cra-risk-matrix-after.png" alt="Cyber Risk Assessment for Banking Systems: A Security Governance and Threat Modeling Case Study" loading="lazy"></div></div>
+  <div class="card-meta">
+    <h3 class="card-title">Cyber Risk Assessment for Banking Systems: A Security Governance and Threat Modeling Case Study <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></h3>
+    <p class="card-desc">Risk evaluation and risk treatment for a bank branch infrastructure: 13 risk items scored, 7 treated, no Critical risk left.</p>
+
+  </div>
+</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <nav class="foot-links" aria-label="Footer"><a href="../index.html#top">Home</a><a href="../index.html#education">Education</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#languages">Languages</a><a href="../index.html#story">My Story</a><a href="../index.html#contact">Contact</a></nav>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/pierfrancesco-vicari/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></a>
+        <a href="https://github.com/piervicari" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+        <a href="mailto:piervicari@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=caa720e0"></script>
+</body>
+</html>

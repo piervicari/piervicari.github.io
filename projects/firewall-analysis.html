@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparative Analysis of Firewall Architecture in a Tier-3 Internet Service Provider and an AML/CFT Compliance Solution Provider | Pierfrancesco Vicari</title>
+<meta name="description" content="Firewall design of a Tier-3 ISP on pfSense, compared side by side with the MikroTik firewall of an AML/CFT provider.">
+<meta property="og:title" content="Comparative Analysis of Firewall Architecture in a Tier-3 Internet Service Provider and an AML/CFT Compliance Solution Provider | Pierfrancesco Vicari">
+<meta property="og:description" content="Firewall design of a Tier-3 ISP on pfSense, compared side by side with the MikroTik firewall of an AML/CFT provider.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=caa720e0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236E06F2'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='white'%3EPV%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="../index.html">Pierfrancesco Vicari<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Main"><a href="../index.html#top" data-section="top">Home</a><a href="../index.html#education" data-section="education">Education</a><a href="../index.html#projects" data-section="projects" class="active">Projects</a><a href="../index.html#skills" data-section="skills">Skills</a><a href="../index.html#languages" data-section="languages">Languages</a><a href="../index.html#story" data-section="story">My Story</a><a href="../index.html#contact" data-section="contact">Contact</a></nav>
+    <div class="nav-cta">
+      <div class="socials nav-socials">
+        <a href="https://www.linkedin.com/in/pierfrancesco-vicari/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></a>
+        <a href="https://github.com/piervicari" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+        <a href="mailto:piervicari@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+      </div>
+      <a class="icon-btn" href="../index.html#contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main>
+
+<section class="p-hero">
+  <div class="container">
+    <h1 class="reveal long">Comparative Analysis of Firewall Architecture in a Tier-3 Internet Service Provider and an AML/CFT Compliance Solution Provider<span class="dot">.</span></h1>
+    <div class="row reveal"><p class="lead">My part of a two-person firewall study: the network and firewall design of a Tier-3 Internet Service Provider on two pfSense firewalls, and the final comparison with the MikroTik firewall of an AML/CFT provider.</p><a class="big-arrow" href="https://github.com/piervicari/NCS_Firewall_Analysis_pfSense_vs_MikroTik" target="_blank" rel="noopener" aria-label="Open repository"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+  </div>
+</section>
+<div class="container p-visual reveal"><div class="visual"><svg class="wave" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 430 C 180 250, 420 250, 600 330 S 1000 420, 1240 170" fill="none" stroke="#6E06F2" stroke-width="44" stroke-linecap="round"/>
+</svg><div class="shot is-mock wide"><div class="mock">
+  <div class="mock-bar"><i></i><i></i><i></i></div>
+  <div class="mock-body">
+    <h4>Perimeter firewall <b>ruleset</b></h4>
+    <p class="sub">pfSense at a Tier-3 ISP, excerpt of the policies in the report: first match wins, default deny</p>
+    <table class="rules">
+      <tr><th>Action</th><th>Source</th><th>Destination</th><th>Port</th><th>Purpose</th></tr>
+      <tr><td><span class="act block">block</span></td><td>Bogon networks</td><td>any</td><td>any</td><td>Anti-spoofing</td></tr>
+      <tr><td><span class="act block">block</span></td><td>Private networks (WAN)</td><td>any</td><td>any</td><td>Anti-spoofing, uRPF</td></tr>
+      <tr><td><span class="act block">block</span></td><td>Blacklists, GeoIP</td><td>any</td><td>any</td><td>DDoS and botnets</td></tr>
+      <tr><td><span class="act pass">pass</span></td><td>Client VLANs (CGNAT)</td><td>any</td><td>any</td><td>Egress, logged</td></tr>
+      <tr><td><span class="act pass">pass</span></td><td>Firewalls</td><td>Log server</td><td>TCP 6514</td><td>Syslog over TLS</td></tr>
+      <tr class="def"><td><span class="act block">block</span></td><td>any</td><td>any</td><td>any</td><td>Default deny, silent drop</td></tr>
+    </table>
+  </div>
+</div></div></div></div>
+<section>
+  <div class="container p-body">
+    <aside class="facts reveal"><div><small>Context</small><b>Network and Cloud Security course, Politecnico di Torino</b></div><div><small>Year</small><b>April - July 2025</b></div><div><small>My Role</small><b>Author of the Tier-3 ISP analysis (network, firewall design, threats) and of the final comparison of the two firewalls</b></div><div><small>Team</small><b>2 people; the AML/CFT provider analysis was written by my teammate</b></div><div><small>Topics</small><b>Stateful filtering, NAT and CGNAT, uRPF anti-spoofing, QoS, IDS, logging</b></div><div><small>Repository</small><b><a href="https://github.com/piervicari/NCS_Firewall_Analysis_pfSense_vs_MikroTik" target="_blank" rel="noopener">View on GitHub &#8599;</a></b></div></aside>
+    <article class="prose reveal">
+
+<h2>About</h2>
+<p>A Tier-3 ISP owns no backbone: it buys IP transit from a Tier-2 provider and delivers connectivity to residential and business customers over a wireless last mile. Its network follows <strong>defence in depth</strong>, with a perimeter pfSense firewall facing the Internet and an internal pfSense firewall protecting the management and monitoring network.</p>
+<p>The study compared two organisations. My teammate analysed an AML/CFT compliance provider running MikroTik; I analysed the ISP and then wrote the comparison of the two firewalls, feature by feature.</p>
+
+<h2>The Challenge</h2>
+<p>An ISP has to protect its own infrastructure without hurting its customers: it cannot filter their traffic aggressively, it must keep latency low for VoIP, streaming and gaming, and it must stay legally traceable even when many customers share one public IP address.</p>
+
+<h2>What I Did</h2>
+<ul>
+<li><strong>Network design</strong>: border BGP router, core router, core L3 switch with a VLAN plan organised by trust level, access routers acting as PPPoE gateways that isolate every customer, RADIUS for authentication and accounting, and an out-of-band management network to recover devices during an attack.</li>
+<li><strong>Perimeter firewall</strong>: stateful filtering with default deny and first-match ACLs, <strong>block instead of reject</strong> so port scans learn nothing, ingress and egress filtering, floating states for performance, uRPF and bogon filtering against spoofing.</li>
+<li><strong>NAT</strong>: carrier-grade NAT with port translation in hybrid outbound mode, every session logged with a timestamp for legal traceability, port forwarding for inbound services, and UPnP IGD / PCP enabled only on request, with a pass rule scoped to the single customer.</li>
+<li><strong>Logging and monitoring</strong>: syslog over TLS to a SIEM, NTP time synchronization, and a passive Suricata IDS fed by bridges that copy every packet before the firewall decision.</li>
+<li><strong>Quality of Service</strong>: traffic shaping with ALTQ and HFSC, DSCP marking on the core and access routers, PCP priority on the core switch.</li>
+<li><strong>Internal firewall</strong>: stricter ACLs with role-based access and least privilege for management traffic, interface-bound states, and reject used on purpose as a debugging aid for administrators.</li>
+<li><strong>Threats and mitigations</strong>: DDoS, IP spoofing, BGP hijacking, botnet command and control (stopped by egress filtering) and unauthorized access (MFA).</li>
+<li><strong>Comparison of the two firewalls</strong>: packet filtering, DPI, ACLs and chains, NAT, QoS, logging and monitoring, advanced features and shared threats, each explained by the business model of the company that runs it.</li>
+</ul>
+<figure><img src="../assets/img/isp-topology.jpg" alt="ISP network topology" loading="lazy"><figcaption>Network topology of the Tier-3 ISP.</figcaption></figure>
+
+<h2>Results</h2>
+<table class="data">
+<tr><th>Threat</th><th>Mitigation in the ISP design</th></tr>
+<tr><td>DDoS</td><td>Blacklists, GeoIP filtering, rate limiting, traffic shaping, SIEM anomaly detection</td></tr>
+<tr><td>IP spoofing</td><td>uRPF, anti-spoofing rules, blocking of private and bogon networks</td></tr>
+<tr><td>Botnet C2</td><td>Egress filtering, blacklists, SIEM correlation</td></tr>
+<tr><td>Unauthorized access</td><td>Multi-factor authentication, internal firewall with least privilege</td></tr>
+</table>
+<p>A complete, layered design that explains every choice as a trade-off between security and quality of experience, from floating states on the perimeter to per-customer exceptions for gaming.</p>
+<h3>pfSense at the ISP vs MikroTik at the AML/CFT provider</h3>
+<table class="data">
+<tr><th>Area</th><th>Tier-3 ISP (pfSense)</th><th>AML/CFT provider (MikroTik)</th></tr>
+<tr><td>Packet filtering</td><td>Stateful only, ACL rules, deliberately permissive towards customers</td><td>Stateless filtering in the raw table first, then stateful filtering with conntrack</td></tr>
+<tr><td>DPI</td><td>Not used: it would add latency and intrude on customers' privacy</td><td>Used to inspect payloads and spot lateral movement or data exfiltration</td></tr>
+<tr><td>NAT</td><td>CGNAT with port translation, hybrid outbound mode, port forwarding</td><td>Masquerade for outbound traffic, destination NAT only for allowed DMZ services</td></tr>
+<tr><td>QoS</td><td>Traffic shaping with queues to protect VoIP and gaming</td><td>None: a static, tightly controlled environment</td></tr>
+<tr><td>Logging</td><td>Every packet copied before the firewall, syslog over TLS to a SIEM, MFA on log access</td><td>SPAN port on the core switch, filtered syslog for internal audit, no SIEM</td></tr>
+<tr><td>Availability</td><td>No firewall failover, recovery from backups, out-of-band management</td><td>VRRP failover between two firewalls, port knocking for sensitive services</td></tr>
+</table>
+<p>The same principles, first match and default deny, lead to opposite designs: the ISP pays for every control in latency and stays permissive, while the AML/CFT provider, a target for dangerous actors, filters as hard as it can.</p>
+
+      <blockquote class="quote"><p>An ISP cannot block aggressively towards its customers: every control is paid for in latency, and every exception has to be scoped to a single client.</p><cite>Key insight<span>firewall comparison</span></cite></blockquote>
+    </article>
+  </div>
+</section>
+<section class="block">
+  <div class="container">
+    <h2 class="section-title reveal">More Projects<span class="dot">.</span></h2>
+    <div class="projects-list two">
+<a class="project-card reveal" href="../projects/llm-red-teaming.html">
+  <div class="visual"><svg class="wave" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 430 C 180 250, 420 250, 600 330 S 1000 420, 1240 170" fill="none" stroke="#6E06F2" stroke-width="44" stroke-linecap="round"/>
+</svg><div class="shot is-mock"><div class="mock">
+  <div class="mock-bar"><i></i><i></i><i></i></div>
+  <div class="mock-body">
+    <div class="mock-head">
+      <h4>Attack success rate <b>by defense</b></h4>
+      <div class="tools"><span class="tool"><img src="../assets/img/logo-promptfoo.svg" alt="">promptfoo</span><span class="tool"><img src="../assets/img/logo-pyrit.png" alt="">PyRIT</span></div>
+    </div>
+    <p class="sub">Hand-crafted indirect prompt injections, 70 runs per configuration, deterministic checks on the tool log</p>
+    <div class="bars">
+      <div class="bar"><span>21%</span><div style="height:84%"></div></div>
+      <div class="bar"><span>23%</span><div style="height:92%"></div></div>
+      <div class="bar on"><span>0%</span><div style="height:2%"></div></div>
+      <div class="bar on"><span>0%</span><div style="height:2%"></div></div>
+    </div>
+    <div class="bar-labels"><span>No defense</span><span>D1 Spotlighting</span><span>D2 Tool controls</span><span>D1 + D2</span></div>
+    <div class="chips">
+      <div class="chip"><b>1,465</b><small>assistant runs, 4 configurations</small></div>
+      <div class="chip"><b>4 / 5</b><small>phishing conversations won by PyRIT, no defense</small></div>
+      <div class="chip"><b>&lt; $1</b><small>total API cost of the project</small></div>
+    </div>
+  </div>
+</div></div></div>
+  <div class="card-meta">
+    <h3 class="card-title">Red Teaming an LLM Email Agent: Indirect Prompt Injection &amp; Defense Evaluation <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></h3>
+    <p class="card-desc">Red teaming a tool-using LLM email agent against indirect prompt injection, then measuring which defenses actually work.</p>
+
+  </div>
+</a>
+<a class="project-card reveal" href="../projects/multi-agent-tara.html">
+  <div class="visual"><svg class="wave" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 430 C 180 250, 420 250, 600 330 S 1000 420, 1240 170" fill="none" stroke="#6E06F2" stroke-width="44" stroke-linecap="round"/>
+</svg><div class="shot pad"><img src="../assets/img/thesis-framework.png" alt="A Multi-Agent Framework for TARA-based Risk Management in Cyber-Physical and Automotive Systems" loading="lazy"></div></div>
+  <div class="card-meta">
+    <h3 class="card-title">A Multi-Agent Framework for TARA-based Risk Management in Cyber-Physical and Automotive Systems <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></h3>
+    <p class="card-desc">Master's thesis: a human-supervised multi-agent LLM framework that takes an ISO/IEC 27005 and ISO/SAE 21434 risk assessment from project documents to a draft treatment plan.</p>
+
+  </div>
+</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <nav class="foot-links" aria-label="Footer"><a href="../index.html#top">Home</a><a href="../index.html#education">Education</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#languages">Languages</a><a href="../index.html#story">My Story</a><a href="../index.html#contact">Contact</a></nav>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/pierfrancesco-vicari/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></a>
+        <a href="https://github.com/piervicari" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+        <a href="mailto:piervicari@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=caa720e0"></script>
+</body>
+</html>
